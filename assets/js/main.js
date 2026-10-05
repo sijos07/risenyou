@@ -1,30 +1,39 @@
-const menuButton=document.querySelector('.menu-toggle');
-const nav=document.querySelector('.nav');
-if(menuButton){menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',open);});}
-document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>nav.classList.remove('open')));
+const menuToggle = document.querySelector('.menu-toggle');
+const navMenu = document.querySelector('#navMenu');
 
-/* Hero image carousel: auto-rotates every 2 seconds */
-(function(){
-  const slides=document.querySelectorAll('.hero-slide');
-  const dots=document.querySelectorAll('.slide-dots .dot');
-  const label=document.querySelector('.card-label');
-  const noteTitle=document.querySelector('.class-note strong');
-  const noteSub=document.querySelector('.class-note small');
-  if(!slides.length)return;
-  let i=0;
-  function show(n){
-    slides.forEach((s,idx)=>s.classList.toggle('active',idx===n));
-    dots.forEach((d,idx)=>d.classList.toggle('active',idx===n));
-    const s=slides[n];
-    if(label&&s.dataset.label)label.textContent=s.dataset.label;
-    if(noteTitle&&s.dataset.title)noteTitle.textContent=s.dataset.title;
-    if(noteSub&&s.dataset.sub)noteSub.textContent=s.dataset.sub;
-    i=n;
-  }
-  let timer=setInterval(()=>show((i+1)%slides.length),2000);
-  dots.forEach((d,idx)=>d.addEventListener('click',()=>{
-    clearInterval(timer);
-    show(idx);
-    timer=setInterval(()=>show((i+1)%slides.length),2000);
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    menuToggle.textContent = open ? '×' : '☰';
+  });
+  navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navMenu.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    menuToggle.textContent = '☰';
   }));
-})();
+}
+
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+const form = document.querySelector('#contactForm');
+const status = document.querySelector('#formStatus');
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const name = String(data.get('name') || '').trim();
+  const email = String(data.get('email') || '').trim();
+  const interest = String(data.get('interest') || '').trim();
+  const message = String(data.get('message') || '').trim();
+
+  // Replace this address with the official RisenYou contact email before publishing.
+  const contactEmail = 'hello@risenyou.co.in';
+  const subject = encodeURIComponent(`RisenYou enquiry: ${interest}`);
+  const body = encodeURIComponent(
+    `Hello RisenYou team,\n\nMy name is ${name}.\nEmail: ${email}\nI'm interested in: ${interest}\n\n${message || 'Please contact me with more information.'}\n\nThank you.`
+  );
+  status.textContent = 'Opening your email app…';
+  window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+});
