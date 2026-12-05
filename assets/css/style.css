@@ -431,3 +431,17 @@ footer{background:linear-gradient(145deg,#1b1238,#2b1b50)}
 @media(max-width:900px){.hero{padding-top:55px}.hero:before{right:-20%;top:2%}.hero-grid{gap:34px}.hero-copy{order:0}.hero-visual{order:-1}.floating.f1{right:-3px}.floating.f2{left:-3px}.section-heading{gap:15px}}
 @media(max-width:600px){.announcement{font-size:10px}.hero h1{font-size:clamp(40px,11vw,52px);letter-spacing:-2px}.hero-copy>p{font-size:16px}.hero-actions{flex-wrap:wrap}.trust-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.canvas-art{height:270px}.learning-card{padding:10px;border-radius:22px}.floating{font-size:10px;padding:9px 11px}.f1{top:43px}.f2{bottom:48px}.section-heading h2,.approach h2,.about-card h2,.cta-section h2{letter-spacing:-1px}.class-card{padding:23px}.course-grid{gap:10px}.course-chip{padding:14px 8px;min-height:95px}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.learning-card,.floating{animation:none!important}}
+
+/* Office location */
+.office-section{background:linear-gradient(145deg,#f7f4ff,#f2f8ff)}
+.office-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}
+.office-details{background:#fff;border:1px solid rgba(117,71,232,.12);border-radius:24px;padding:34px;box-shadow:0 12px 34px rgba(46,28,84,.06)}
+.office-pin{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#f1eaff;font-size:25px;margin-bottom:18px}
+.office-details h3{font:800 23px Manrope,sans-serif;color:#29184f;margin:0 0 14px}
+.office-address{font-size:17px;line-height:1.85;color:#51466b;margin:0 0 24px}
+.office-directions{display:inline-flex;gap:12px;align-items:center}
+.office-note{font-size:12px;color:#827895;margin:14px 0 0}
+.office-map{min-height:380px;border-radius:24px;overflow:hidden;box-shadow:0 12px 34px rgba(46,28,84,.10);background:#eae5f5}
+.office-map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+.footer-contact a{max-width:360px}
+@media(max-width:760px){.office-grid{grid-template-columns:1fr}.office-details{padding:26px}.office-map,.office-map iframe{min-height:310px}}
